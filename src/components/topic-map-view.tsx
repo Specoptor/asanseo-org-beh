@@ -59,7 +59,7 @@ function IdeaRow({
         type="button"
         onClick={onWrite}
         disabled={loading}
-        className="btn-press shrink-0 rounded-lg border-2 border-brand px-3 py-1.5 text-sm font-semibold text-brand hover:bg-brand hover:text-white disabled:cursor-wait disabled:opacity-50 dark:hover:text-ink"
+        className="btn-press shrink-0 rounded-xl border-2 border-line bg-marigold px-3.5 py-2 text-sm font-bold text-[#17112e] shadow-[3px_3px_0_var(--line)] hover:bg-white disabled:cursor-wait disabled:opacity-50"
       >
         {active && loading ? "Writing…" : "Write article"}
       </button>

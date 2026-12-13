@@ -123,7 +123,7 @@ export function PublishPanel({ article }: Props) {
         <button
           type="button"
           onClick={() => void publish()}
-          className="btn-press rounded-xl bg-brand px-4 py-2.5 font-semibold text-white shadow-[0_3px_0_var(--brand-strong)] hover:bg-brand-strong dark:text-ink"
+          className="btn-press rounded-2xl border-2 border-line bg-brand px-5 py-2.5 font-extrabold text-white shadow-[4px_4px_0_var(--line)] hover:bg-brand-strong dark:text-ink"
         >
           {needsSite ? `Copy & open ${platformName}` : "Copy article"}
         </button>

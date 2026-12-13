@@ -118,7 +118,7 @@ export function ArticleView({ article, primaryKeyword }: Props) {
   return (
     <div className="grid gap-6">
       {/* Score + checklist */}
-      <div className="grid gap-4 rounded-xl border border-border bg-surface p-4 sm:p-5">
+      <div className="pop grid gap-4 rounded-2xl bg-surface p-4 [--pop:var(--teal)] sm:p-5">
         <div className="flex items-center gap-4">
           <ScoreRing score={report.score} />
           <div>
@@ -147,7 +147,7 @@ export function ArticleView({ article, primaryKeyword }: Props) {
       </div>
 
       {/* Google preview */}
-      <div className="rounded-xl border border-border bg-surface p-4 sm:p-5">
+      <div className="pop rounded-2xl bg-surface p-4 [--pop:var(--marigold)] sm:p-5">
         <p className="mb-3 text-sm font-semibold text-muted">How it could look on Google</p>
         <div dir={rtl ? "rtl" : "ltr"} className={rtl ? "urdu" : ""}>
           <p className="truncate text-xs text-serp-url" dir="ltr">
@@ -159,21 +159,21 @@ export function ArticleView({ article, primaryKeyword }: Props) {
       </div>
 
       {/* Article */}
-      <div className="rounded-xl border border-border bg-surface p-4 sm:p-6">
+      <div className="pop rounded-2xl bg-surface p-4 [--pop:var(--brand)] sm:p-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <p className="text-sm font-semibold text-muted">Your article</p>
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
               onClick={copy}
-              className="rounded-lg border border-border px-3 py-1.5 text-sm font-medium transition hover:bg-brand-soft"
+              className="btn-press rounded-xl border-2 border-line bg-surface px-3 py-1.5 text-sm font-semibold shadow-[2px_2px_0_var(--line)] hover:bg-marigold-soft"
             >
               {copied ? "Copied ✓" : "Copy Markdown"}
             </button>
             <button
               type="button"
               onClick={download}
-              className="rounded-lg border border-border px-3 py-1.5 text-sm font-medium transition hover:bg-brand-soft"
+              className="btn-press rounded-xl border-2 border-line bg-surface px-3 py-1.5 text-sm font-semibold shadow-[2px_2px_0_var(--line)] hover:bg-marigold-soft"
             >
               Download .md
             </button>
@@ -186,7 +186,9 @@ export function ArticleView({ article, primaryKeyword }: Props) {
           </div>
         </div>
         <article dir={rtl ? "rtl" : "ltr"} className={rtl ? "urdu" : ""}>
-          <h1 className={`text-2xl leading-tight font-bold sm:text-3xl ${rtl ? "" : "font-display"}`}>{article.title}</h1>
+          <h1 className={`text-2xl leading-tight font-bold sm:text-3xl ${rtl ? "" : "font-display"}`}>
+            {article.title}
+          </h1>
           <div className={`article-body mt-4 ${rtl ? "urdu" : ""}`} dangerouslySetInnerHTML={{ __html: html }} />
         </article>
       </div>

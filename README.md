@@ -49,12 +49,13 @@ _Screenshots taken in demo mode._
 
 ## Design
 
-The look is built for its audience: students and first-time founders, styled like a founder's notebook.
+The look is built for its audience: students and first-time founders on launch day. Bright, playful and confident, like a launch party.
 
-- **Paper and ink:** a graph-paper background, navy ink, an electric "ship it" blue, yellow highlighter and a pink marker.
-- **Pictures:** original illustrations drawn in code (SVG): a browser window, sticky notes held on with tape, a handwritten margin note and a hand-drawn arrow, and a strip of tape with example searches scrolling along it. No stock photos, so nothing to license.
-- **Type:** Bricolage Grotesque for headings, Instrument Sans for text, Caveat for the handwritten notes, and Noto Nastaliq for Urdu.
-- **Motion with a purpose:** the home page acts out the promise (a search is typed and a brand-new site climbs from #4 to #1). Loading scenes show what's happening (keywords sorting into topics, an article being written), and the score counts up with confetti for a high score. Everyone who turns on "reduce motion" on their device gets the finished state with no animation.
+- **Colours:** electric violet, hot pink, sunny yellow and mint, outlined in deep ink. Bold "pop" cards with thick outlines and hard offset shadows, checked for readable contrast (dark text on pink and yellow).
+- **Home page:** a violet launch block with floating stickers (a rocket, a "#1" star burst, a "10 SEO checks" badge, sparkles), two crossing strips of tape with example searches scrolling in opposite directions, a features showcase where each feature has a small preview, and a four-step "how it works".
+- **Pictures:** every illustration is original and drawn in code (SVG), so there are no stock photos and nothing to license.
+- **Type:** Bricolage Grotesque for headings, Instrument Sans for text, Caveat for the handwritten note, and Noto Nastaliq for Urdu.
+- **Motion with a purpose:** the home page acts out the promise (a search is typed and a brand-new site climbs from #4 to #1). Loading scenes show what's happening, and the SEO score counts up with confetti for a high score. Everyone who turns on "reduce motion" on their device gets the finished state with no animation.
 
 ## Tech stack
 

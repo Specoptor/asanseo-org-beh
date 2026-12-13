@@ -12,7 +12,7 @@ interface Props {
 }
 
 const inputClass =
-  "w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20";
+  "w-full rounded-xl border-2 border-border-strong bg-surface px-3.5 py-2.5 text-[15px] outline-none transition-colors focus:border-brand focus:ring-4 focus:ring-brand/20";
 
 export function BusinessForm({ business, keywords, loading, onChange, onSubmit }: Props) {
   const keywordCount = parseKeywords(keywords).length;
@@ -97,14 +97,14 @@ export function BusinessForm({ business, keywords, loading, onChange, onSubmit }
         <button
           type="submit"
           disabled={loading}
-          className="btn-press rounded-xl bg-brand px-5 py-3 font-semibold text-white shadow-[0_3px_0_var(--brand-strong)] hover:bg-brand-strong disabled:cursor-wait disabled:opacity-60 dark:text-ink"
+          className="btn-press rounded-2xl border-2 border-line bg-brand px-6 py-3 font-extrabold text-white shadow-[4px_4px_0_var(--line)] hover:bg-brand-strong disabled:cursor-wait disabled:opacity-60 dark:text-ink"
         >
           {loading ? "Building your plan…" : "Build my content plan"}
         </button>
         <button
           type="button"
           onClick={() => onChange({ ...EXAMPLE_BUSINESS, language: business.language }, EXAMPLE_KEYWORDS)}
-          className="btn-press rounded-xl border border-border-strong px-4 py-3 font-medium hover:bg-brand-soft"
+          className="btn-press rounded-2xl border-2 border-line bg-marigold px-5 py-3 font-bold text-[#17112e] shadow-[4px_4px_0_var(--line)] hover:bg-white"
         >
           Load example
         </button>

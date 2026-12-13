@@ -1,31 +1,33 @@
 @import "tailwindcss";
 
 /*
- * AsanSEO palette: a founder's notebook. Navy ink on blue graph paper, an
- * electric "ship it" blue, highlighter yellow and a pink marker. The token
- * names marigold/rani are kept from the first theme; they now hold the
- * highlighter and marker colours.
+ * AsanSEO palette: "launch party". Electric violet, hot pink, sunny yellow
+ * and mint, outlined in deep ink. The token names marigold/rani/teal are kept
+ * from the first theme; they now hold yellow, pink and mint.
  */
 :root {
-  --background: #f4f6fb;
+  --background: #fbf8ff;
   --surface: #ffffff;
-  --foreground: #131a2e;
-  --ink: #131a2e;
-  --ink-soft: #3b4560;
-  --muted: #56607a;
-  --border: #dde3ee;
-  --border-strong: #b6c0d6;
-  --grid: rgb(43 69 232 / 0.07);
-  --brand: #2b45e8;
-  --brand-strong: #1d32b8;
-  --brand-soft: #e5e9ff;
-  --marigold: #ffd43b;
-  --marigold-soft: #fff6cc;
-  --marigold-ink: #7a5d00;
-  --rani: #e8457c;
-  --rani-soft: #ffe3ed;
-  --teal: #0e9f6e;
-  --teal-soft: #daf4e8;
+  --foreground: #17112e;
+  --ink: #17112e;
+  --ink-soft: #3f3760;
+  --muted: #5d5680;
+  --border: #e9e3f7;
+  --border-strong: #c9bfe6;
+  --line: #17112e;
+  --grid: rgb(108 60 255 / 0.06);
+  --brand: #6c3cff;
+  --brand-strong: #5323e6;
+  --brand-soft: #efe9ff;
+  --marigold: #ffd60a;
+  --marigold-soft: #fff5bf;
+  --marigold-ink: #7a5c00;
+  --rani: #ff3d8b;
+  --rani-soft: #ffe0ee;
+  --teal: #14c98f;
+  --teal-soft: #d4f9ea;
+  --orange: #ff7a1a;
+  --hero: #6c3cff;
   --warn: #9a5b00;
   --warn-soft: #fff3dc;
   --fail: #b42318;
@@ -36,25 +38,28 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0d1222;
-    --surface: #141b2f;
-    --foreground: #e6ebf7;
-    --ink: #0d1222;
-    --ink-soft: #a9b3cc;
-    --muted: #98a3bd;
-    --border: #232c45;
-    --border-strong: #36415f;
-    --grid: rgb(141 160 255 / 0.07);
-    --brand: #8da0ff;
-    --brand-strong: #b3c0ff;
-    --brand-soft: #1b2550;
-    --marigold: #ffd43b;
-    --marigold-soft: #362f0e;
-    --marigold-ink: #ffd43b;
-    --rani: #ff7aa5;
-    --rani-soft: #3d1626;
-    --teal: #4fd1a1;
-    --teal-soft: #0f3326;
+    --background: #100c20;
+    --surface: #1a1531;
+    --foreground: #f2eeff;
+    --ink: #100c20;
+    --ink-soft: #b9b1d8;
+    --muted: #a59dc6;
+    --border: #2b2450;
+    --border-strong: #453b77;
+    --line: #070510;
+    --grid: rgb(161 132 255 / 0.07);
+    --brand: #a184ff;
+    --brand-strong: #c6b5ff;
+    --brand-soft: #281f52;
+    --marigold: #ffd60a;
+    --marigold-soft: #3a3209;
+    --marigold-ink: #ffd60a;
+    --rani: #ff6aa6;
+    --rani-soft: #3f1530;
+    --teal: #3ee0a8;
+    --teal-soft: #0e3428;
+    --orange: #ff9a4d;
+    --hero: #4e24d6;
     --warn: #f2b45a;
     --warn-soft: #33270f;
     --fail: #f97066;
@@ -82,6 +87,9 @@
   --color-rani-soft: var(--rani-soft);
   --color-teal: var(--teal);
   --color-teal-soft: var(--teal-soft);
+  --color-orange: var(--orange);
+  --color-hero: var(--hero);
+  --color-line: var(--line);
   --color-warn: var(--warn);
   --color-warn-soft: var(--warn-soft);
   --color-fail: var(--fail);
@@ -179,11 +187,37 @@ mark.placeholder {
 
 /* ---------- Hero ---------- */
 
-/* The search scene is a browser window with a chunky ink outline. */
+/* The violet launch block: two colour glows and a faint white grid. */
+.hero-block {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  background-color: var(--hero);
+  background-image:
+    radial-gradient(620px circle at 88% 18%, rgb(255 61 139 / 0.6), transparent 62%),
+    radial-gradient(520px circle at 6% 96%, rgb(255 214 10 / 0.42), transparent 60%),
+    linear-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.07) 1px, transparent 1px);
+  background-size:
+    auto,
+    auto,
+    32px 32px,
+    32px 32px;
+  border-radius: 0 0 44px 44px;
+}
+
+/* Chunky "pop" outline: ink border plus a hard offset shadow in an accent colour. */
+.pop {
+  border: 2.5px solid var(--line);
+  box-shadow: 6px 6px 0 var(--pop, var(--line));
+}
+
+/* The search scene is a browser window. */
 .browser {
-  border-radius: 14px;
-  border: 2.5px solid var(--foreground);
-  box-shadow: 9px 9px 0 var(--foreground);
+  border-radius: 16px;
+  border: 2.5px solid var(--line);
+  box-shadow: 10px 10px 0 var(--rani);
   overflow: hidden;
 }
 
@@ -194,39 +228,24 @@ mark.placeholder {
   line-height: 1;
 }
 
-/* Yellow highlighter stroke, drawn in once. */
-.highlight {
-  background: linear-gradient(transparent 55%, var(--marigold) 55%, var(--marigold) 92%, transparent 92%) no-repeat;
-  background-size: 100% 100%;
-  padding: 0 0.12em;
-  margin: 0 -0.12em;
+/* Yellow marker block behind the end of the headline. */
+.marker {
+  background: var(--marigold);
+  color: #17112e;
+  padding: 0 0.14em;
+  border-radius: 0.12em;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
-@media (prefers-color-scheme: dark) {
-  .highlight {
-    background-image: linear-gradient(transparent 55%, rgb(255 212 59 / 0.35) 55%, rgb(255 212 59 / 0.35) 92%, transparent 92%);
-  }
-}
 
-/* Masking tape on sticky notes and the yellow note. */
-.tape::before {
-  content: "";
-  position: absolute;
-  top: -11px;
-  left: 50%;
-  width: 78px;
-  height: 22px;
-  transform: translateX(-50%) rotate(-3deg);
-  background: rgb(255 255 255 / 0.55);
-  border: 1px solid rgb(19 26 46 / 0.08);
-  box-shadow: 0 1px 2px rgb(19 26 46 / 0.12);
-  backdrop-filter: blur(1px);
+.floaty {
+  animation: floaty 4.5s ease-in-out infinite alternate;
 }
-@media (prefers-color-scheme: dark) {
-  .tape::before {
-    background: rgb(230 235 247 / 0.22);
-  }
+.spin-slow {
+  animation: spin 22s linear infinite;
+}
+.twinkle {
+  animation: twinkle 2.4s ease-in-out infinite;
 }
 
 /* The "your site" note fades in once the climb has finished. */
@@ -241,6 +260,30 @@ mark.placeholder {
   to {
     opacity: 1;
     transform: translateY(0) rotate(var(--r, 0deg));
+  }
+}
+@keyframes floaty {
+  from {
+    transform: translateY(0) rotate(var(--r, 0deg));
+  }
+  to {
+    transform: translateY(-12px) rotate(var(--r, 0deg));
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.7);
   }
 }
 
@@ -261,7 +304,7 @@ mark.placeholder {
     box-shadow 0.4s ease;
 }
 .result-row.is-top {
-  box-shadow: 0 0 0 2.5px var(--brand), 0 10px 22px -10px rgb(43 69 232 / 0.55);
+  box-shadow: 0 0 0 2.5px var(--brand), 0 10px 22px -10px rgb(108 60 255 / 0.55);
 }
 .result-row.is-top .rank-badge {
   animation: badge-pop 0.5s 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) both;
@@ -376,34 +419,24 @@ mark.placeholder {
   }
 }
 
-/* Scrolling strip of example searches, in English and Urdu. */
+/* Two crossing strips of tape with example searches scrolling along them. */
 .ticker-track {
   display: flex;
   width: max-content;
-  animation: ticker 38s linear infinite;
+  animation: ticker 40s linear infinite;
+}
+.ticker-track.reverse {
+  animation-direction: reverse;
+  animation-duration: 46s;
 }
 .ticker:hover .ticker-track {
   animation-play-state: paused;
 }
 
-/* "How it works" as tilted sticky notes. */
-.sticker {
-  background: var(--tile-soft);
-  box-shadow:
-    0 1px 0 rgb(19 26 46 / 0.06),
-    0 14px 24px -16px rgb(19 26 46 / 0.45);
-  transform: rotate(var(--tilt, 0deg));
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
-}
-.sticker:hover {
-  transform: rotate(0deg) translateY(-3px);
-}
-
-/* Each step card carries its own colour along the top edge. */
+/* App step cards: pop outline with the step's accent colour as the shadow. */
 .step-card {
-  border-top: 6px solid var(--accent);
+  border: 2.5px solid var(--line);
+  box-shadow: 8px 8px 0 var(--accent);
 }
 
 @keyframes ticker {

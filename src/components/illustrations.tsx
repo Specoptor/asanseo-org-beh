@@ -6,22 +6,95 @@
 
 type SvgProps = { className?: string };
 
-/** Logo: a magnifying glass whose handle is an arrow heading up the rankings. */
+/** Logo: a yellow tile with a magnifying glass whose lens shows a line heading up. */
 export function LogoMark({ className }: SvgProps) {
   return (
     <svg viewBox="0 0 40 40" className={className} aria-hidden="true">
-      <rect x="2" y="2" width="36" height="36" rx="10" fill="var(--brand)" />
-      <rect x="2" y="2" width="36" height="36" rx="10" fill="none" stroke="var(--foreground)" strokeWidth="2" />
-      <circle cx="17" cy="18" r="7" fill="var(--marigold)" stroke="#fff" strokeWidth="2.6" />
-      <path d="M22 23 29.5 30.5" stroke="#fff" strokeWidth="3" strokeLinecap="round" />
+      <rect x="2" y="2" width="36" height="36" rx="11" fill="var(--marigold)" stroke="#17112e" strokeWidth="2.5" />
+      <circle cx="17" cy="17.5" r="7.5" fill="#fff" stroke="#17112e" strokeWidth="2.5" />
+      <path d="M22.5 23 29.5 30" stroke="#17112e" strokeWidth="3.2" strokeLinecap="round" />
       <path
-        d="M13.5 20.5 16.5 17.5 18.5 19.5 21 16.5"
+        d="M13 20.5 16 17.5 18 19.5 21 15.5"
         fill="none"
-        stroke="var(--brand)"
-        strokeWidth="2"
+        stroke="#ff3d8b"
+        strokeWidth="2.2"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
+    </svg>
+  );
+}
+
+/** A cartoon rocket, for launch day. Decorative. */
+export function Rocket({ className }: SvgProps) {
+  return (
+    <svg viewBox="0 0 80 110" className={className} aria-hidden="true">
+      <path
+        d="M30 84c0 12 10 22 10 22s10-10 10-22z"
+        fill="#ff7a1a"
+        stroke="#17112e"
+        strokeWidth="2.5"
+        strokeLinejoin="round"
+      />
+      <path d="M35 84c0 7 5 13 5 13s5-6 5-13z" fill="#ffd60a" />
+      <path
+        d="M22 62 8 80l18-4zM58 62l14 18-18-4z"
+        fill="#ff3d8b"
+        stroke="#17112e"
+        strokeWidth="2.5"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M40 4C26 18 22 40 24 84h32c2-44-2-66-16-80z"
+        fill="#fff"
+        stroke="#17112e"
+        strokeWidth="2.5"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M40 4c-6 6-10 13-12 20h24c-2-7-6-14-12-20z"
+        fill="#ff3d8b"
+        stroke="#17112e"
+        strokeWidth="2.5"
+        strokeLinejoin="round"
+      />
+      <circle cx="40" cy="44" r="9" fill="#6c3cff" stroke="#17112e" strokeWidth="2.5" />
+      <circle cx="37" cy="41" r="2.5" fill="#fff" opacity=".8" />
+      <path d="M40 66v14" stroke="#17112e" strokeWidth="2.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** A spiky yellow star burst with a label in the middle. Decorative. */
+export function StarBurst({ className, label }: SvgProps & { label: string }) {
+  const points = Array.from({ length: 28 }, (_, i) => {
+    const a = (i / 28) * Math.PI * 2;
+    const r = i % 2 ? 40 : 50;
+    return `${(50 + Math.cos(a) * r).toFixed(1)},${(50 + Math.sin(a) * r).toFixed(1)}`;
+  }).join(" ");
+  return (
+    <svg viewBox="0 0 100 100" className={className} aria-hidden="true">
+      <polygon points={points} fill="#ffd60a" stroke="#17112e" strokeWidth="2.5" strokeLinejoin="round" />
+      <text
+        x="50"
+        y="61"
+        textAnchor="middle"
+        fontSize="30"
+        fontWeight="800"
+        fill="#17112e"
+        fontFamily="var(--font-head), sans-serif"
+      >
+        {label}
+      </text>
+    </svg>
+  );
+}
+
+/** A four-point sparkle. Decorative. */
+export function Sparkle({ className }: SvgProps) {
+  return (
+    <svg viewBox="0 0 20 20" className={className} aria-hidden="true">
+      <path d="M10 0c1 5.5 4.5 9 10 10-5.5 1-9 4.5-10 10-1-5.5-4.5-9-10-10C5.5 9 9 5.5 10 0z" fill="currentColor" />
     </svg>
   );
 }

@@ -5,15 +5,8 @@ import type { Article, ArticleIdea, Business, TopicMap } from "@/lib/schemas";
 import { EXAMPLE_BUSINESS, EXAMPLE_KEYWORDS } from "@/lib/demo-data";
 import { ArticleView } from "./article-view";
 import { BusinessForm } from "./business-form";
-import { Hero, HowItWorks, KeywordTicker } from "./hero";
-import {
-  ClusteringScene,
-  IconArticle,
-  IconKeywords,
-  IconPlan,
-  LogoMark,
-  WritingScene,
-} from "./illustrations";
+import { Features, Hero, HowItWorks, KeywordTicker } from "./hero";
+import { ClusteringScene, IconArticle, IconKeywords, IconPlan, LogoMark, WritingScene } from "./illustrations";
 import { TopicMapView } from "./topic-map-view";
 
 const STORAGE_KEY = "asanseo:v1";
@@ -58,17 +51,18 @@ function Step({ n, title, id, children }: { n: 1 | 2 | 3; title: string; id?: st
   return (
     <section
       id={id}
-      className="step-card scroll-mt-4 rounded-2xl border border-border bg-surface p-4 shadow-[0_10px_30px_-18px_rgb(10_58_38/0.35)] sm:p-7"
+      className="step-card scroll-mt-4 rounded-3xl bg-surface p-5 sm:p-8"
       style={{ "--accent": STEP_ACCENTS[n] } as React.CSSProperties}
     >
-      <h2 className="mb-5 flex items-center gap-3">
-        <span className="relative shrink-0">
-          <Icon className="size-11" />
-          <span className="absolute -top-1.5 -left-1.5 grid size-6 place-items-center rounded-full bg-foreground text-xs font-bold text-surface ring-2 ring-surface">
-            {n}
-          </span>
+      <h2 className="mb-6 flex items-center gap-3.5">
+        <span
+          className="grid size-12 shrink-0 place-items-center rounded-2xl border-2 border-line font-display text-2xl font-extrabold text-[#17112e] shadow-[3px_3px_0_var(--line)]"
+          style={{ background: STEP_ACCENTS[n] }}
+        >
+          {n}
         </span>
-        <span className="font-display text-2xl leading-tight font-bold">{title}</span>
+        <span className="font-display text-[1.7rem] leading-tight font-extrabold tracking-tight">{title}</span>
+        <Icon className="ms-auto hidden size-11 shrink-0 sm:block" />
       </h2>
       {children}
     </section>
@@ -221,15 +215,15 @@ function AsanSeoWorkspace({ initial }: { initial: Saved }) {
     <header className="flex items-center justify-between gap-4">
       <a href="#" className="flex items-center gap-2.5" aria-label="AsanSEO home">
         <LogoMark className="size-10" />
-        <span className="font-display text-2xl font-extrabold tracking-tight">
-          Asan<span className="text-brand">SEO</span>
+        <span className="font-display text-2xl font-extrabold tracking-tight text-white">
+          Asan<span className="text-marigold">SEO</span>
         </span>
       </a>
       {(topicMap || keywords) && (
         <button
           type="button"
           onClick={reset}
-          className="text-sm text-muted underline underline-offset-4 hover:text-foreground"
+          className="text-sm font-semibold text-white/85 underline underline-offset-4 hover:text-white"
         >
           Start over
         </button>
@@ -243,11 +237,23 @@ function AsanSeoWorkspace({ initial }: { initial: Saved }) {
       <KeywordTicker />
 
       <div className="mx-auto grid w-full max-w-5xl gap-8 px-4 pt-12">
+        <Features />
         <HowItWorks />
 
+        <div className="grid gap-2 pt-6">
+          <h2 className="font-display text-[2.2rem] leading-tight font-extrabold tracking-tight sm:text-5xl">
+            Your turn
+          </h2>
+          <p className="max-w-xl text-lg text-muted">
+            Tell AsanSEO about your project, get a plan, then write your first article.
+          </p>
+        </div>
+
         {demo && (
-          <div className="flex items-start gap-3 rounded-xl border border-marigold/50 bg-marigold-soft px-4 py-3 text-sm">
-            <span className="mt-0.5 rounded-md bg-marigold px-2 py-0.5 text-xs font-bold text-ink">Demo</span>
+          <div className="flex items-start gap-3 rounded-2xl border-2 border-line bg-marigold-soft px-4 py-3 text-sm shadow-[4px_4px_0_var(--marigold)]">
+            <span className="mt-0.5 rounded-md border-2 border-line bg-marigold px-2 py-0.5 text-xs font-extrabold text-[#17112e]">
+              Demo
+            </span>
             <p>
               You&apos;re seeing sample output, so this is free to try. With an <code>ANTHROPIC_API_KEY</code> on the
               server, AsanSEO writes a fresh plan and article for your project.
@@ -312,12 +318,21 @@ function AsanSeoWorkspace({ initial }: { initial: Saved }) {
             </Step>
           )}
         </div>
+      </div>
 
-        <footer className="grid gap-4 pt-6">
-          <div className="border-t-2 border-dashed border-border-strong" />
-          <p className="text-center text-sm text-muted">
-            AsanSEO is a university project built with Claude Code. AI writes drafts: always review before you publish.
-          </p>
+      <div className="px-4">
+        <footer
+          className="hero-block mx-auto mt-16 w-full max-w-5xl px-6 py-10 text-center sm:px-10"
+          style={{ borderRadius: 32 }}
+        >
+          <div className="mx-auto grid max-w-xl justify-items-center gap-3">
+            <LogoMark className="size-12" />
+            <p className="font-display text-3xl font-extrabold tracking-tight">Made for founders who ship.</p>
+            <p className="text-white/85">
+              AsanSEO is a university project built with Claude Code. AI writes drafts: always review before you
+              publish.
+            </p>
+          </div>
         </footer>
       </div>
     </div>
