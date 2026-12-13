@@ -1,18 +1,25 @@
 import type { Metadata } from "next";
-import { Baloo_2, Hind, Noto_Nastaliq_Urdu } from "next/font/google";
+import { Bricolage_Grotesque, Caveat, Instrument_Sans, Noto_Nastaliq_Urdu } from "next/font/google";
 import "./globals.css";
 
-// Baloo 2 (headings) and Hind (body) both come from South Asian type foundries.
-const display = Baloo_2({
-  variable: "--font-baloo",
+// Bricolage Grotesque for headings, Instrument Sans for text, and Caveat for
+// the handwritten margin notes of the "founder's notebook" look.
+const display = Bricolage_Grotesque({
+  variable: "--font-head",
   subsets: ["latin"],
   weight: ["600", "700", "800"],
 });
 
-const body = Hind({
-  variable: "--font-hind",
+const body = Instrument_Sans({
+  variable: "--font-body",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
+});
+
+const hand = Caveat({
+  variable: "--font-hand",
+  subsets: ["latin"],
+  weight: ["600", "700"],
 });
 
 const urdu = Noto_Nastaliq_Urdu({
@@ -22,10 +29,10 @@ const urdu = Noto_Nastaliq_Urdu({
 });
 
 const description =
-  "Turn your keywords into a content plan and ready-to-post SEO articles, in English or Urdu. Built for small businesses.";
+  "You shipped your site. AsanSEO turns the words your first users search for into a content plan and ready-to-post SEO articles, in English or Urdu.";
 
 export const metadata: Metadata = {
-  title: "AsanSEO: SEO made easy for small businesses",
+  title: "AsanSEO: get your new site found on Google",
   description,
   applicationName: "AsanSEO",
   // Link previews (WhatsApp, LinkedIn, Slack) when the demo link is shared.
@@ -35,7 +42,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${urdu.variable} h-full antialiased`}>
+    <html lang="en" className={`${display.variable} ${body.variable} ${hand.variable} ${urdu.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

@@ -38,7 +38,7 @@ export function PublishPanel({ article }: Props) {
     if (needsSite) {
       const base = normalizeSiteUrl(site);
       if (!base) {
-        setStatus({ kind: "error", message: "Enter your website address, for example mybakery.pk" });
+        setStatus({ kind: "error", message: "Enter your website address, for example studysprint.app" });
         return;
       }
       target = editorUrl(platform, base, article.title);
@@ -108,7 +108,7 @@ export function PublishPanel({ article }: Props) {
               type="text"
               inputMode="url"
               autoComplete="url"
-              placeholder={platform === "shopify" ? "mystore.myshopify.com" : "mybakery.pk"}
+              placeholder={platform === "shopify" ? "mystore.myshopify.com" : "studysprint.app"}
               value={site}
               onChange={(e) => setSite(e.target.value)}
               onKeyDown={(e) => {

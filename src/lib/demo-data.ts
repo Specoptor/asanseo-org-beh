@@ -6,35 +6,40 @@ import type { Article, ArticleIdea, Business, Language, TopicMap } from "./schem
  * demoed (and graded) without spending money. The UI labels it "Demo mode".
  */
 export const EXAMPLE_BUSINESS: Business = {
-  name: "Meethi Bites Bakery",
+  name: "StudySprint",
   description:
-    "A home-grown bakery in Karachi making custom birthday cakes, cupcakes and eggless desserts, with home delivery.",
-  audience: "Families and offices in Karachi (DHA, Clifton, Gulshan)",
+    "A free web app that helps university students plan study sessions, track assignment deadlines and prepare for exams. Built by two students in Lahore.",
+  audience: "University students in Pakistan, especially during exam season",
   language: "en",
 };
 
 export const EXAMPLE_KEYWORDS = [
-  "birthday cake karachi",
-  "custom cake order online",
-  "eggless cake karachi",
-  "cupcakes delivery karachi",
-  "fondant cake price",
-  "cake for office party",
-  "best bakery in dha karachi",
-  "how to choose a birthday cake",
-  "eggless vs regular cake taste",
-  "same day cake delivery",
+  "study planner app",
+  "free study planner for students",
+  "how to make a study timetable",
+  "assignment deadline tracker",
+  "best study apps for students",
+  "pomodoro timer online",
+  "exam preparation tips",
+  "study planner vs notion",
+  "how to stop procrastinating",
+  "group study app",
 ].join("\n");
 
+/*
+ * Topic names and title patterns are product-neutral, so a founder who tries
+ * demo mode with their own keywords still gets a sensible-looking plan.
+ */
 export function demoTopicMap(keywords: string[], language: Language = "en"): TopicMap {
   if (language === "ur") return demoTopicMapUrdu(keywords);
-  const k = (i: number) => keywords[i % Math.max(keywords.length, 1)] ?? "custom cakes";
+  const k = (i: number) => keywords[i % Math.max(keywords.length, 1)] ?? "your product";
+  const t = (i: number) => titleCase(k(i));
   return {
     topics: [
       {
-        name: "Custom & birthday cakes",
+        name: "Choosing the right tool",
         pillar: {
-          title: `The Complete Guide to Ordering a ${titleCase(k(0))}`,
+          title: `${t(0)}: The Complete Guide`,
           primaryKeyword: k(0),
           keywords: [k(0), k(1), k(4)],
           intent: "commercial",
@@ -42,59 +47,66 @@ export function demoTopicMap(keywords: string[], language: Language = "en"): Top
         },
         supporting: [
           {
-            title: `How to Choose the Perfect Birthday Cake (A Simple Checklist)`,
-            primaryKeyword: k(7),
-            keywords: [k(7)],
-            intent: "informational",
-            funnelStage: "awareness",
+            title: `${t(1)}: What to Look For Before You Sign Up`,
+            primaryKeyword: k(1),
+            keywords: [k(1)],
+            intent: "commercial",
+            funnelStage: "consideration",
           },
           {
-            title: `${titleCase(k(4))}: What Affects the Cost?`,
-            primaryKeyword: k(4),
-            keywords: [k(4)],
+            title: `${t(7)}: An Honest Comparison`,
+            primaryKeyword: k(7),
+            keywords: [k(7)],
             intent: "commercial",
             funnelStage: "consideration",
           },
         ],
       },
       {
-        name: "Eggless baking",
+        name: "How-to guides",
         pillar: {
-          title: `${titleCase(k(2))}: Everything You Need to Know`,
+          title: `${t(2)}: A Simple Step-by-Step Plan`,
           primaryKeyword: k(2),
-          keywords: [k(2), k(8)],
-          intent: "commercial",
-          funnelStage: "consideration",
+          keywords: [k(2), k(5), k(8)],
+          intent: "informational",
+          funnelStage: "awareness",
         },
         supporting: [
           {
-            title: `Eggless vs Regular Cake: Can You Taste the Difference?`,
+            title: `${t(8)}: Advice That Actually Works`,
             primaryKeyword: k(8),
             keywords: [k(8)],
+            intent: "informational",
+            funnelStage: "awareness",
+          },
+          {
+            title: `${t(5)}: Common Questions, Answered`,
+            primaryKeyword: k(5),
+            keywords: [k(5)],
             intent: "informational",
             funnelStage: "awareness",
           },
         ],
       },
       {
-        name: "Delivery & events",
+        name: "Ready to try it",
         pillar: {
-          title: `${titleCase(k(3))}: Fresh Treats at Your Door`,
+          title: `${t(3)}: Get Started in Five Minutes`,
           primaryKeyword: k(3),
-          keywords: [k(3), k(9), k(5), k(6)],
+          keywords: [k(3), k(6), k(9)],
           intent: "transactional",
           funnelStage: "decision",
         },
         supporting: [
           {
-            title: `Planning a ${titleCase(k(5))}? Here's How Much to Order`,
-            primaryKeyword: k(5),
-            keywords: [k(5)],
+            title: `${t(6)}: Quick Tips for Busy People`,
+            primaryKeyword: k(6),
+            keywords: [k(6)],
             intent: "informational",
             funnelStage: "awareness",
           },
           {
-            title: `Need a Cake Today? How ${titleCase(k(9))} Works`,
+            title: `${t(9)}: How to Get Started Today`,
             primaryKeyword: k(9),
             keywords: [k(9)],
             intent: "transactional",
@@ -125,64 +137,64 @@ export function demoArticle(business: Business, idea: ArticleIdea): Article {
   if (business.language === "ur") return demoArticleUrdu(business, idea, slugify(idea.primaryKeyword));
   const kw = idea.primaryKeyword;
   const name = business.name;
-  const markdown = `Looking for **${kw}** but not sure where to start? You're not alone. Every week people search for ${kw} and end up comparing dozens of options, prices and promises. This guide explains what actually matters, the questions to ask before you pay, and how ${name} can help, in plain language and without the jargon.
+  const markdown = `Looking for **${kw}** but not sure which option to trust? You're not alone. Every week people search for ${kw}, open ten tabs and end up more confused than when they started. This guide explains what actually matters, the questions to ask before you sign up, and how ${name} can help, in plain language and without the jargon.
 
 ## Why ${kw} matters more than you think
 
-The right choice saves you time, money and stress. The wrong one means last-minute changes, disappointed guests or paying twice. Most problems come from three things: unclear expectations, rushed decisions and not checking the details before confirming.
+The right tool quietly saves you time every single day. The wrong one costs you weeks: you set it up, move your data in, then realise it doesn't fit how you work and start again. Most bad choices come from three things: picking whatever is most popular, rushing the decision, and not testing it on a real task first.
 
-When you understand what goes into a good result, you can ask better questions and spot the difference between a provider who cares and one who just wants a quick sale.
+When you know what good looks like, you can ask better questions and spot the difference between a product built around your problem and one that just has a long feature list.
 
 ## What to look for in ${kw}
 
 Before you decide, check these points:
 
-- **Quality of ingredients and materials.** Ask what is used and why. A good provider explains this happily.
-- **Clear pricing.** You should know the full cost up front, including delivery and any extras. [add your pricing details]
-- **Real examples.** Look at photos of recent work, not stock images.
-- **Reviews from real customers.** [add a real customer quote]
-- **Timing.** Confirm how much notice is needed and what happens if plans change.
+- **It solves one problem well.** A focused tool you actually use beats a huge one you never open.
+- **Clear pricing.** You should know what is free, what is paid and what happens when a trial ends. [add your pricing details]
+- **Easy to start.** You should get value in your first session, without a long setup.
+- **Real feedback from real users.** [add a real user quote]
+- **Your data stays yours.** Check what is stored, and that you can export it or delete your account.
 
-### A quick checklist before you order
+### A quick checklist before you sign up
 
-1. Write down your date, budget and number of people.
+1. Write down the one problem you want solved.
 2. Shortlist two or three options and compare them side by side.
-3. Ask each one the same questions so the comparison is fair.
-4. Confirm everything in writing (WhatsApp is fine).
+3. Try each one on the same real task for a few days.
+4. Check how to export your data and how to cancel.
 
 ## Common mistakes to avoid
 
-Many people focus only on the lowest price. Cheap can work, but it often means cutting corners on freshness, design or delivery. Another common mistake is ordering too late: popular dates fill up quickly, especially around Eid, weddings and the end of the year.
+Many people choose the tool with the most features. More features usually means more setup and more to learn, and the extra buttons rarely get used. Another common mistake is switching tools every week: each switch costs time, and no system works if you never stick with it long enough.
 
-Finally, don't assume everything is included. Toppers, special designs, dietary options and delivery charges are often extra. Asking early avoids surprises.
+Finally, don't ignore the small print. Free plans often have limits on projects, storage or users. Knowing them early avoids surprises.
 
 ## How ${name} makes ${kw} easy
 
-At ${name}, we keep things simple. ${business.description} We talk through what you need, suggest options that fit your budget and confirm every detail before we start.
+${name} keeps things simple. ${business.description} You can start in a few minutes, and the basics are easy to learn on the first day.
 
-- Friendly help over WhatsApp or phone: [add your contact number]
-- Delivery to: [add your delivery areas]
-- Typical notice needed: [add your lead time]
+- Try it here: [add your website link]
+- What the free plan includes: [add your free plan details]
+- Questions or feedback: [add your support email]
 
-Because we are a small, local business, you deal directly with the people doing the work. That means fewer mix-ups and a result that matches what you pictured.
+Because ${name} is built by a small team, you talk directly to the people who make it. Feedback goes straight into the next update.
 
 ## Frequently asked questions
 
-### How early should I place my order?
+### Is it free to try?
 
-As early as you can. For most orders, [add your lead time] is ideal. For busy seasons, book earlier.
+Yes, you can start without paying. [add your free plan details]
 
-### Can I make changes after ordering?
+### Do I need to install anything?
 
-Usually yes, as long as you let us know before work starts. Small changes are normally free.
+Tell people exactly how they get started: [add how people get started, for example "it runs in your browser"].
 
-### Do you offer options for special diets?
+### What if it doesn't fit my needs?
 
-Ask us about your needs and we will tell you honestly what we can and cannot do.
+Tell us what's missing. We will answer honestly about what the product can and cannot do today.
 
 ## Ready to get started?
 
-If you're searching for ${kw}, ${name} is happy to help. Send us a message with your date and idea, and we'll reply with options and a clear price. Contact us at [add your phone or WhatsApp] or visit [add your website or address]. Let's make your next occasion easy.`;
+If you're searching for ${kw}, ${name} is a simple place to start. Try it at [add your website link] and tell us what you think at [add your support email]. Early users shape what we build next, and we read every message.`;
 
   return {
     title: idea.title,

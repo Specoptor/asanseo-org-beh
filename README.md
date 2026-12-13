@@ -1,6 +1,6 @@
 # AsanSEO
 
-**SEO made *asan* (easy) for small businesses.** Paste the keywords your customers search for, and AsanSEO turns them into a content plan and ready-to-post blog articles, in **English or Urdu**, with a built-in SEO checklist that explains every result in plain language.
+**SEO made *asan* (easy) for first-time founders.** You shipped your site or app; now people need to find it. Paste the keywords your first users would search for, and AsanSEO turns them into a content plan and ready-to-post blog articles, in **English or Urdu**, with a built-in SEO checklist that explains every result in plain language.
 
 **Live demo:** https://asanseo-org-beh.vercel.app/ (runs in demo mode: click **Load example**, then follow the steps)
 
@@ -10,17 +10,18 @@
 
 ## The problem
 
-Small businesses in Pakistan (bakeries, salons, tutors, clinics, online shops) know they need to show up on Google, but:
+Students and first-time founders can now build and launch a site or app in a weekend, often with AI coding tools like Claude Code. Then nobody finds it:
 
-- SEO tools cost **$100+ per month** and are built for marketing agencies.
-- Reports are full of jargon ("SERP", "search intent", "SEO meta tags") with no guidance on what to do next.
-- Almost nothing helps them write content in **Urdu**, the language many of their customers search in.
+- A brand-new site with no content gets almost no traffic from Google.
+- SEO tools cost **$100+ per month** and are built for marketing agencies, not a student with a side project.
+- Reports are full of jargon ("SERP", "search intent", "SEO meta tags") with no guidance on what to write next.
+- Almost nothing helps them write content in **Urdu**, the language many of their users in Pakistan search in.
 
 ## The solution
 
-AsanSEO walks a business owner through four steps:
+AsanSEO walks a founder through four steps:
 
-1. **Tell us about your business.** Name, what you do, who your customers are, and a list of keywords.
+1. **Tell us about your project.** Name, what it does, who it's for, and a list of keywords.
 2. **Get a content plan.** The AI groups the keywords into topics. Each topic has one *pillar* guide plus shorter *supporting* articles, tagged with search intent (learn / compare / buy) and funnel stage.
 3. **Write an article.** One click produces an 800–1,100 word article with a meta title, meta description and URL slug. AsanSEO then:
    - scores it out of 100 with **10 explainable SEO checks** (title and description length, keyword placement, structure, length, slug, unfilled placeholders),
@@ -28,15 +29,15 @@ AsanSEO walks a business owner through four steps:
    - lets you **copy or download it as Markdown**.
 4. **Publish it to your website.** Pick WordPress, Shopify or another platform and enter your site address. AsanSEO copies the article as formatted HTML and opens your site's "new post" editor in a new tab (on WordPress the title is already filled in). Paste, fill in the placeholders, publish. The SEO title, description and slug each have a copy button for your SEO fields. AsanSEO never asks for your website password and never connects to your site.
 
-**No made-up facts:** the AI is instructed never to invent prices, reviews, phone numbers or statistics. Instead it leaves highlighted placeholders like `[add your delivery areas]`, and the SEO checklist reminds you to fill them in.
+**No made-up facts:** the AI is instructed never to invent prices, reviews, phone numbers or statistics. Instead it leaves highlighted placeholders like `[add your pricing details]`, and the SEO checklist reminds you to fill them in.
 
 **Demo mode:** with no API key configured, the app serves realistic sample output in **English and Urdu**. You can present and test it at zero cost, and it can't fail on stage because of the network or an API outage.
 
 ## Screenshots
 
-![AsanSEO home: a search for "birthday cake karachi" where the bakery's article climbs to the #1 result](docs/hero.png)
+![AsanSEO home: a search for "study planner app for students" where a new startup's article climbs to the #1 result](docs/hero.png)
 
-| 1. Business & keywords | 2. Content plan | 3. Article + SEO score |
+| 1. Project & keywords | 2. Content plan | 3. Article + SEO score |
 |---|---|---|
 | ![Step 1](docs/step-1.png) | ![Step 2](docs/step-2.png) | ![Step 3](docs/step-3.png) |
 
@@ -48,12 +49,12 @@ _Screenshots taken in demo mode._
 
 ## Design
 
-The look is built for its audience: small shops in Pakistan.
+The look is built for its audience: students and first-time founders, styled like a founder's notebook.
 
-- **Colours:** bagh green (Pakistan's flag), marigold (genda-phool garlands) and rani pink from truck art.
-- **Pictures:** original illustrations drawn in code (SVG), including a Karachi bakery shopfront with an Urdu signboard, a truck-art border and a jaali (carved lattice) pattern behind the hero. No stock photos, so nothing to license.
-- **Type:** Baloo 2 for headings and Hind for text, both from South Asian type foundries, and Noto Nastaliq for Urdu.
-- **Motion with a purpose:** the home page acts out the promise (a search is typed and your shop climbs from #4 to #1). Loading scenes show what's happening (keywords sorting into topics, an article being written), and the score counts up, with marigold petals for a high score. Everyone who turns on "reduce motion" on their device gets the finished state with no animation.
+- **Paper and ink:** a graph-paper background, navy ink, an electric "ship it" blue, yellow highlighter and a pink marker.
+- **Pictures:** original illustrations drawn in code (SVG): a browser window, sticky notes held on with tape, a handwritten margin note and a hand-drawn arrow, and a strip of tape with example searches scrolling along it. No stock photos, so nothing to license.
+- **Type:** Bricolage Grotesque for headings, Instrument Sans for text, Caveat for the handwritten notes, and Noto Nastaliq for Urdu.
+- **Motion with a purpose:** the home page acts out the promise (a search is typed and a brand-new site climbs from #4 to #1). Loading scenes show what's happening (keywords sorting into topics, an article being written), and the score counts up with confetti for a high score. Everyone who turns on "reduce motion" on their device gets the finished state with no animation.
 
 ## Tech stack
 
@@ -69,7 +70,7 @@ The look is built for its audience: small shops in Pakistan.
 
 ```mermaid
 flowchart LR
-  U[Business owner] -->|keywords| B[Browser: React UI]
+  U[Founder] -->|keywords| B[Browser: React UI]
   B -->|POST /api/topic-map| T[Next.js API route]
   B -->|POST /api/article| A[Next.js API route]
   T -->|validated prompt| C[(Claude API: structured JSON)]
@@ -139,7 +140,7 @@ Claude Code (Anthropic's AI coding agent, running in the terminal) did most of t
 
 | Stage | What Claude Code did | What we did |
 |---|---|---|
-| Research | Studied how commercial AI content tools work (topic maps, search intent, funnel stages, SEO checks) and proposed a scope that fits one week | Chose the problem (local businesses, Urdu) and approved the scope |
+| Research | Studied how commercial AI content tools work (topic maps, search intent, funnel stages, SEO checks) and proposed a scope that fits one week | Chose the problem (first-time founders, Urdu) and approved the scope |
 | Build | Created the Next.js project, API routes, Claude prompts with structured outputs, the UI, the SEO rules and the Urdu layout | Reviewed screens and asked for changes, e.g. the "publish to website" button |
 | Testing | Wrote 28 unit tests, then drove the app in a headless browser on desktop and phone sizes, locally and on the live site, and read the screenshots | Checked the results and the demo flow |
 | Debugging | Found and fixed real bugs (below) | Reported what looked wrong |
@@ -159,7 +160,7 @@ What we learned: Claude Code is fast at building and very good at checking its o
 | Requirement | Evidence |
 |---|---|
 | Built with Claude Code | See [How we used Claude Code](#how-we-used-claude-code) and the commit history |
-| Solves a real problem | Affordable, jargon-free SEO content in English **and Urdu** for small businesses ([The problem](#the-problem)) |
+| Solves a real problem | Affordable, jargon-free SEO content in English **and Urdu** for first-time founders ([The problem](#the-problem)) |
 | Code on GitHub | This repository |
 | Deployed and usable | https://asanseo-org-beh.vercel.app/ (Vercel, redeploys on every push to `main`) |
 | Tested | `npm test` (28 unit tests), lint, type-check and production build all pass; full flow checked in a real browser on desktop and mobile |

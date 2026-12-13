@@ -28,13 +28,13 @@ export function BusinessForm({ business, keywords, loading, onChange, onSubmit }
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="grid gap-1.5 text-sm font-medium">
-          Business name
+          Project or product name
           <input
             id="business-name"
             className={inputClass}
             value={business.name}
             onChange={(e) => set({ name: e.target.value })}
-            placeholder="e.g. Meethi Bites Bakery"
+            placeholder="e.g. StudySprint"
             maxLength={LIMITS.maxTextField}
             required
           />
@@ -53,12 +53,12 @@ export function BusinessForm({ business, keywords, loading, onChange, onSubmit }
       </div>
 
       <label className="grid gap-1.5 text-sm font-medium">
-        What does your business do?
+        What does it do?
         <textarea
           className={`${inputClass} min-h-20`}
           value={business.description}
           onChange={(e) => set({ description: e.target.value })}
-          placeholder="e.g. A home bakery in Karachi making custom birthday cakes and eggless desserts, with home delivery."
+          placeholder="e.g. A free web app that helps university students plan study sessions and track deadlines."
           maxLength={LIMITS.maxTextField}
           required
         />
@@ -66,13 +66,13 @@ export function BusinessForm({ business, keywords, loading, onChange, onSubmit }
 
       <label className="grid gap-1.5 text-sm font-medium">
         <span>
-          Who are your customers? <span className="font-normal text-muted">(optional)</span>
+          Who is it for? <span className="font-normal text-muted">(optional)</span>
         </span>
         <input
           className={inputClass}
           value={business.audience}
           onChange={(e) => set({ audience: e.target.value })}
-          placeholder="e.g. Families and offices in Karachi"
+          placeholder="e.g. University students in Pakistan"
           maxLength={LIMITS.maxTextField}
         />
       </label>
@@ -88,7 +88,7 @@ export function BusinessForm({ business, keywords, loading, onChange, onSubmit }
           className={`${inputClass} min-h-40 leading-relaxed`}
           value={keywords}
           onChange={(e) => onChange(business, e.target.value)}
-          placeholder={"birthday cake karachi\neggless cake karachi\ncupcakes delivery karachi"}
+          placeholder={"study planner app\nfree study planner for students\nhow to make a study timetable"}
           required
         />
       </label>

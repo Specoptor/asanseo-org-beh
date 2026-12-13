@@ -14,12 +14,12 @@
 
 ### 1. The problem (45 seconds)
 
-> "Small businesses in Pakistan, a bakery, a salon, a tutor, need customers to find them on Google. But SEO tools cost over a hundred dollars a month, they're full of jargon, and almost none of them help you write in Urdu. So most small businesses just don't do it."
+> "Most of us in this class just built a site or an app. The hard part comes next: getting anyone to find it. A brand-new site gets almost no traffic from Google. SEO tools cost over a hundred dollars a month, they're full of jargon, and almost none of them help you write in Urdu. So most student projects just never get found."
 
 ### 2. The solution, live (2½ minutes)
 
-1. **Step 1: business details.** Click **Load example**.
-   > "This is Meethi Bites, a home bakery in Karachi. The owner types what they sell and the phrases customers search for, like 'birthday cake karachi'."
+1. **Step 1: project details.** Click **Try it with a sample startup** (or **Load example** in step 1).
+   > "This is StudySprint, a study planner app built by two students in Lahore. The founders type what it does and the phrases their first users would search for, like 'study planner app'."
 2. Click **Build my content plan**.
    > "AsanSEO groups those keywords into topics. Each topic has one big *pillar* guide and smaller supporting articles, labelled by what the searcher wants: to learn, to compare or to buy. That's the same strategy SEO agencies charge for."
 3. Click **Write article** on the first pillar.

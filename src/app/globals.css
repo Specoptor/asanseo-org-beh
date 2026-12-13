@@ -1,26 +1,32 @@
 @import "tailwindcss";
 
 /*
- * AsanSEO palette: bagh green (Pakistan's flag), marigold (genda phool
- * garlands) and rani pink from truck art, on a cool mint-tinted page.
+ * AsanSEO palette: a founder's notebook. Navy ink on blue graph paper, an
+ * electric "ship it" blue, highlighter yellow and a pink marker. The token
+ * names marigold/rani are kept from the first theme; they now hold the
+ * highlighter and marker colours.
  */
 :root {
-  --background: #f2f6f2;
+  --background: #f4f6fb;
   --surface: #ffffff;
-  --foreground: #0f241a;
-  --ink: #0f241a;
-  --ink-soft: #3d5247;
-  --muted: #566a5f;
-  --border: #dbe5de;
-  --border-strong: #b9cbbf;
-  --brand: #0e6b47;
-  --brand-strong: #0a5236;
-  --brand-soft: #e1f0e7;
-  --marigold: #f0a020;
-  --marigold-soft: #fff1d6;
-  --marigold-ink: #a86500;
-  --rani: #c8336e;
-  --warn: #a15c00;
+  --foreground: #131a2e;
+  --ink: #131a2e;
+  --ink-soft: #3b4560;
+  --muted: #56607a;
+  --border: #dde3ee;
+  --border-strong: #b6c0d6;
+  --grid: rgb(43 69 232 / 0.07);
+  --brand: #2b45e8;
+  --brand-strong: #1d32b8;
+  --brand-soft: #e5e9ff;
+  --marigold: #ffd43b;
+  --marigold-soft: #fff6cc;
+  --marigold-ink: #7a5d00;
+  --rani: #e8457c;
+  --rani-soft: #ffe3ed;
+  --teal: #0e9f6e;
+  --teal-soft: #daf4e8;
+  --warn: #9a5b00;
   --warn-soft: #fff3dc;
   --fail: #b42318;
   --fail-soft: #fdeceb;
@@ -30,21 +36,25 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0b1a13;
-    --surface: #11241b;
-    --foreground: #e4efe8;
-    --ink: #0b1a13;
-    --ink-soft: #a7bcb0;
-    --muted: #9db0a5;
-    --border: #22382d;
-    --border-strong: #35503f;
-    --brand: #3fcf8e;
-    --brand-strong: #78e2b0;
-    --brand-soft: #163a29;
-    --marigold: #f5b942;
-    --marigold-soft: #3a2c10;
-    --marigold-ink: #f5b942;
-    --rani: #e8679a;
+    --background: #0d1222;
+    --surface: #141b2f;
+    --foreground: #e6ebf7;
+    --ink: #0d1222;
+    --ink-soft: #a9b3cc;
+    --muted: #98a3bd;
+    --border: #232c45;
+    --border-strong: #36415f;
+    --grid: rgb(141 160 255 / 0.07);
+    --brand: #8da0ff;
+    --brand-strong: #b3c0ff;
+    --brand-soft: #1b2550;
+    --marigold: #ffd43b;
+    --marigold-soft: #362f0e;
+    --marigold-ink: #ffd43b;
+    --rani: #ff7aa5;
+    --rani-soft: #3d1626;
+    --teal: #4fd1a1;
+    --teal-soft: #0f3326;
     --warn: #f2b45a;
     --warn-soft: #33270f;
     --fail: #f97066;
@@ -69,24 +79,33 @@
   --color-marigold-soft: var(--marigold-soft);
   --color-marigold-ink: var(--marigold-ink);
   --color-rani: var(--rani);
+  --color-rani-soft: var(--rani-soft);
+  --color-teal: var(--teal);
+  --color-teal-soft: var(--teal-soft);
   --color-warn: var(--warn);
   --color-warn-soft: var(--warn-soft);
   --color-fail: var(--fail);
   --color-fail-soft: var(--fail-soft);
   --color-serp-link: var(--serp-link);
   --color-serp-url: var(--serp-url);
-  --font-sans: var(--font-hind);
-  --font-display: var(--font-baloo);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-head);
+  --font-hand: var(--font-hand);
 }
 
+/* Graph paper, like a founder's notebook. */
 body {
-  background: var(--background);
+  background-color: var(--background);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
   color: var(--foreground);
-  font-family: var(--font-hind), system-ui, sans-serif;
+  font-family: var(--font-body), system-ui, sans-serif;
 }
 
 :focus-visible {
-  outline: 3px solid var(--marigold);
+  outline: 3px solid var(--brand);
   outline-offset: 2px;
   border-radius: 6px;
 }
@@ -99,7 +118,7 @@ body {
 
 /* Rendered article preview */
 .article-body h2 {
-  font-family: var(--font-baloo), sans-serif;
+  font-family: var(--font-head), sans-serif;
   font-size: 1.45rem;
   line-height: 1.2;
   font-weight: 700;
@@ -160,37 +179,68 @@ mark.placeholder {
 
 /* ---------- Hero ---------- */
 
-/* Jaali: an eight-point star lattice, as in carved stone screens. Only behind the hero. */
-.hero-jaali {
-  position: relative;
-  isolation: isolate;
+/* The search scene is a browser window with a chunky ink outline. */
+.browser {
+  border-radius: 14px;
+  border: 2.5px solid var(--foreground);
+  box-shadow: 9px 9px 0 var(--foreground);
+  overflow: hidden;
 }
-.hero-jaali::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%230e6b47' stroke-opacity='.09' stroke-width='1.2'%3E%3Cpath d='M28 8 34 22 48 28 34 34 28 48 22 34 8 28 22 22Z'/%3E%3Crect x='16' y='16' width='24' height='24' transform='rotate(45 28 28)'/%3E%3Ccircle cx='0' cy='0' r='6'/%3E%3Ccircle cx='56' cy='0' r='6'/%3E%3Ccircle cx='0' cy='56' r='6'/%3E%3Ccircle cx='56' cy='56' r='6'/%3E%3C/g%3E%3C/svg%3E");
-  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
-  mask-image: linear-gradient(to bottom, #000 70%, transparent);
+
+/* Handwritten margin notes. */
+.hand {
+  font-family: var(--font-hand), cursive;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Yellow highlighter stroke, drawn in once. */
+.highlight {
+  background: linear-gradient(transparent 55%, var(--marigold) 55%, var(--marigold) 92%, transparent 92%) no-repeat;
+  background-size: 100% 100%;
+  padding: 0 0.12em;
+  margin: 0 -0.12em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 @media (prefers-color-scheme: dark) {
-  .hero-jaali::before {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%233fcf8e' stroke-opacity='.08' stroke-width='1.2'%3E%3Cpath d='M28 8 34 22 48 28 34 34 28 48 22 34 8 28 22 22Z'/%3E%3Crect x='16' y='16' width='24' height='24' transform='rotate(45 28 28)'/%3E%3Ccircle cx='0' cy='0' r='6'/%3E%3Ccircle cx='56' cy='0' r='6'/%3E%3Ccircle cx='0' cy='56' r='6'/%3E%3Ccircle cx='56' cy='56' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  .highlight {
+    background-image: linear-gradient(transparent 55%, rgb(255 212 59 / 0.35) 55%, rgb(255 212 59 / 0.35) 92%, transparent 92%);
   }
 }
 
-/* The search scene hangs like a painted shop signboard. */
-.signboard {
-  border-radius: 16px;
-  border: 2px solid var(--ink-soft);
-  box-shadow: 6px 6px 0 var(--brand-soft), 6px 6px 0 2px var(--ink-soft);
-  overflow: hidden;
+/* Masking tape on sticky notes and the yellow note. */
+.tape::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 78px;
+  height: 22px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgb(255 255 255 / 0.55);
+  border: 1px solid rgb(19 26 46 / 0.08);
+  box-shadow: 0 1px 2px rgb(19 26 46 / 0.12);
+  backdrop-filter: blur(1px);
 }
-@media (min-width: 1024px) {
-  .signboard {
-    transform: rotate(1.2deg);
+@media (prefers-color-scheme: dark) {
+  .tape::before {
+    background: rgb(230 235 247 / 0.22);
+  }
+}
+
+/* The "your site" note fades in once the climb has finished. */
+.note-in {
+  animation: note-in 0.5s 2.5s ease-out both;
+}
+@keyframes note-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) rotate(var(--r, 0deg));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(var(--r, 0deg));
   }
 }
 
@@ -211,22 +261,10 @@ mark.placeholder {
     box-shadow 0.4s ease;
 }
 .result-row.is-top {
-  box-shadow: 0 0 0 2px var(--marigold), 0 8px 18px -8px rgb(240 160 32 / 0.6);
+  box-shadow: 0 0 0 2.5px var(--brand), 0 10px 22px -10px rgb(43 69 232 / 0.55);
 }
 .result-row.is-top .rank-badge {
   animation: badge-pop 0.5s 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) both;
-}
-
-/* Dashed connector between the four "how it works" steps (wide screens). */
-@media (min-width: 1024px) {
-  .how-step:not(:last-child)::after {
-    content: "";
-    position: absolute;
-    top: 24px;
-    left: 7.25rem;
-    right: 1rem;
-    border-top: 2px dashed var(--border-strong);
-  }
 }
 
 .btn-press {
@@ -269,7 +307,7 @@ mark.placeholder {
   animation: line-write 1.5s ease-out infinite;
 }
 
-/* ---------- Score celebration: marigold petals ---------- */
+/* ---------- Score celebration: confetti ---------- */
 .petal {
   position: absolute;
   left: 50%;
@@ -338,6 +376,42 @@ mark.placeholder {
   }
 }
 
+/* Scrolling strip of example searches, in English and Urdu. */
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 38s linear infinite;
+}
+.ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+/* "How it works" as tilted sticky notes. */
+.sticker {
+  background: var(--tile-soft);
+  box-shadow:
+    0 1px 0 rgb(19 26 46 / 0.06),
+    0 14px 24px -16px rgb(19 26 46 / 0.45);
+  transform: rotate(var(--tilt, 0deg));
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.sticker:hover {
+  transform: rotate(0deg) translateY(-3px);
+}
+
+/* Each step card carries its own colour along the top edge. */
+.step-card {
+  border-top: 6px solid var(--accent);
+}
+
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -347,6 +421,14 @@ mark.placeholder {
     transition-duration: 0.01ms !important;
   }
   .petal {
+    display: none;
+  }
+  .ticker-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+  }
+  .ticker-copy {
     display: none;
   }
 }
