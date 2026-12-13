@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { renderMarkdown } from "@/lib/markdown";
 import { isUrduScript, type Article } from "@/lib/schemas";
 import { runSeoChecks, type CheckStatus } from "@/lib/seo-checks";
+import { PublishPanel } from "./publish-panel";
 
 interface Props {
   article: Article;
@@ -123,7 +124,7 @@ export function ArticleView({ article, primaryKeyword }: Props) {
       <div className="rounded-xl border border-border bg-surface p-4 sm:p-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <p className="text-xs font-semibold uppercase tracking-wide text-muted">Article</p>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <button
               type="button"
               onClick={copy}
@@ -134,10 +135,16 @@ export function ArticleView({ article, primaryKeyword }: Props) {
             <button
               type="button"
               onClick={download}
-              className="rounded-lg bg-brand px-3 py-1.5 text-sm font-semibold text-white transition hover:bg-brand-strong dark:text-black"
+              className="rounded-lg border border-border px-3 py-1.5 text-sm font-medium transition hover:bg-brand-soft"
             >
               Download .md
             </button>
+            <a
+              href="#publish"
+              className="rounded-lg bg-brand px-3 py-1.5 text-sm font-semibold text-white transition hover:bg-brand-strong dark:text-black"
+            >
+              Publish to website ↓
+            </a>
           </div>
         </div>
         <article dir={rtl ? "rtl" : "ltr"} className={rtl ? "urdu" : ""}>
@@ -145,6 +152,8 @@ export function ArticleView({ article, primaryKeyword }: Props) {
           <div className={`article-body mt-4 ${rtl ? "urdu" : ""}`} dangerouslySetInnerHTML={{ __html: html }} />
         </article>
       </div>
+
+      <PublishPanel article={article} />
     </div>
   );
 }

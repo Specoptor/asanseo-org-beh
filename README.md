@@ -21,7 +21,8 @@ AsanSEO walks a business owner through three steps:
 3. **Write an article.** One click produces an 800–1,100 word article with a meta title, meta description and URL slug. AsanSEO then:
    - scores it out of 100 with **10 explainable SEO checks** (title and description length, keyword placement, structure, length, slug, unfilled placeholders),
    - shows a **Google search preview**,
-   - lets you **copy or download it as Markdown**, ready for WordPress, Shopify or any blog.
+   - lets you **copy or download it as Markdown**.
+4. **Publish it to your website.** Pick WordPress, Shopify or another platform and enter your site address. AsanSEO copies the article as formatted HTML and opens your site's "new post" editor in a new tab (on WordPress the title is already filled in). Paste, fill in the placeholders, publish. The SEO title, description and slug each have a copy button for your SEO fields. AsanSEO never asks for your website password and never connects to your site.
 
 **No made-up facts:** the AI is instructed never to invent prices, reviews, phone numbers or statistics. Instead it leaves highlighted placeholders like `[add your delivery areas]`, and the SEO checklist reminds you to fill them in.
 
@@ -117,7 +118,7 @@ _Fill this in with your own experience for the presentation. Ideas:_
 ## Limitations and future work
 
 - No real search volume or ranking data. That needs paid data providers (Google Ads Keyword Planner, DataForSEO).
-- No one-click publishing yet. Next step: publish directly to WordPress using Application Passwords.
+- Publishing is copy-and-paste into your site's editor. Next step: fully automatic publishing to WordPress (Application Passwords) and Shopify (Admin API), which needs secure storage of site credentials.
 - No accounts or saved history. The last session is kept in the browser only.
 - Google Search Console integration to show clicks and impressions per article.
 - More languages (Punjabi, Sindhi, Roman Urdu).
