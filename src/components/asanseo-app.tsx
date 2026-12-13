@@ -2,8 +2,11 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Article, ArticleIdea, Business, TopicMap } from "@/lib/schemas";
+import { EXAMPLE_BUSINESS, EXAMPLE_KEYWORDS } from "@/lib/demo-data";
 import { ArticleView } from "./article-view";
 import { BusinessForm } from "./business-form";
+import { Hero } from "./hero";
+import { ClusteringScene, IconArticle, IconKeywords, IconPlan, LogoMark, TruckBand, WritingScene } from "./illustrations";
 import { TopicMapView } from "./topic-map-view";
 
 const STORAGE_KEY = "asanseo:v1";
@@ -27,17 +30,36 @@ async function postJson<T>(url: string, body: unknown): Promise<T> {
   return data as T;
 }
 
-function Step({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
+// Keeps a loading scene on screen long enough to read, even when demo data returns instantly.
+const atLeast = <T,>(promise: Promise<T>, ms: number) =>
+  Promise.all([promise, new Promise((resolve) => setTimeout(resolve, ms))]).then(([value]) => value);
+
+const STEP_ICONS = { 1: IconKeywords, 2: IconPlan, 3: IconArticle } as const;
+
+function Step({ n, title, id, children }: { n: 1 | 2 | 3; title: string; id?: string; children: React.ReactNode }) {
+  const Icon = STEP_ICONS[n];
   return (
-    <section className="rounded-2xl border border-border bg-surface p-4 shadow-sm sm:p-6">
-      <h2 className="mb-4 flex items-center gap-3 text-lg font-semibold">
-        <span className="grid size-7 place-items-center rounded-full bg-brand text-sm font-bold text-white dark:text-black">
-          {n}
+    <section id={id} className="scroll-mt-4 rounded-2xl border border-border bg-surface p-4 sm:p-7">
+      <h2 className="mb-5 flex items-center gap-3">
+        <span className="relative shrink-0">
+          <Icon className="size-11" />
+          <span className="absolute -top-1.5 -left-1.5 grid size-6 place-items-center rounded-full bg-brand text-xs font-bold text-white ring-2 ring-surface dark:text-ink">
+            {n}
+          </span>
         </span>
-        {title}
+        <span className="font-display text-2xl leading-tight font-bold">{title}</span>
       </h2>
       {children}
     </section>
+  );
+}
+
+function LoadingScene({ kind, children }: { kind: "plan" | "article"; children: React.ReactNode }) {
+  return (
+    <div role="status" className="grid justify-items-center gap-3 py-4 text-center">
+      {kind === "plan" ? <ClusteringScene className="w-64 max-w-full" /> : <WritingScene className="w-40" />}
+      <p className="max-w-md text-muted">{children}</p>
+    </div>
   );
 }
 
@@ -68,7 +90,7 @@ export function AsanSeoApp() {
   // null on the server and during hydration; the stored string afterwards.
   const raw = useSyncExternalStore(noopSubscribe, readSaved, () => null);
   if (raw === null) {
-    return <div className="mx-auto w-full max-w-4xl px-4 py-12 text-muted">Loading AsanSEO…</div>;
+    return <div className="mx-auto w-full max-w-5xl px-4 py-12 text-muted">Loading AsanSEO…</div>;
   }
   return <AsanSeoWorkspace initial={parseSaved(raw)} />;
 }
@@ -98,8 +120,12 @@ function AsanSeoWorkspace({ initial }: { initial: Saved }) {
     setLoading("plan");
     setArticle(null);
     setIdea(null);
+    setTimeout(() => planRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
     try {
-      const data = await postJson<{ topicMap: TopicMap; demo: boolean }>("/api/topic-map", { business, keywords });
+      const data = await atLeast(
+        postJson<{ topicMap: TopicMap; demo: boolean }>("/api/topic-map", { business, keywords }),
+        1400,
+      );
       setTopicMap(data.topicMap);
       setDemo(data.demo);
       setTimeout(() => planRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
@@ -117,7 +143,10 @@ function AsanSeoWorkspace({ initial }: { initial: Saved }) {
     setLoading("article");
     setTimeout(() => articleRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
     try {
-      const data = await postJson<{ article: Article; demo: boolean }>("/api/article", { business, idea: chosen });
+      const data = await atLeast(
+        postJson<{ article: Article; demo: boolean }>("/api/article", { business, idea: chosen }),
+        1600,
+      );
       setArticle(data.article);
       setDemo(data.demo);
     } catch (e) {
@@ -125,6 +154,17 @@ function AsanSeoWorkspace({ initial }: { initial: Saved }) {
     } finally {
       setLoading(null);
     }
+  };
+
+  const goToForm = () => {
+    document.getElementById("step-1")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(() => document.getElementById("business-name")?.focus({ preventScroll: true }), 450);
+  };
+
+  const tryExample = () => {
+    setBusiness({ ...EXAMPLE_BUSINESS, language: business.language });
+    setKeywords(EXAMPLE_KEYWORDS);
+    goToForm();
   };
 
   const reset = () => {
@@ -137,28 +177,30 @@ function AsanSeoWorkspace({ initial }: { initial: Saved }) {
   };
 
   return (
-    <div className="mx-auto grid w-full max-w-4xl gap-6 px-4 py-8 sm:py-12">
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+    <div className="mx-auto grid w-full max-w-5xl gap-8 px-4 pt-5 pb-10 sm:pt-7">
+      <header className="flex items-center justify-between gap-4">
+        <a href="#" className="flex items-center gap-2.5" aria-label="AsanSEO home">
+          <LogoMark className="size-10" />
+          <span className="font-display text-2xl font-extrabold tracking-tight">
             Asan<span className="text-brand">SEO</span>
-          </h1>
-          <p className="mt-1 max-w-xl text-muted">
-            Keywords in, a content plan and ready-to-post blog articles out, in English or{" "}
-            <span className="urdu">اردو</span>. SEO made <em>asan</em> for small businesses.
-          </p>
-        </div>
+          </span>
+        </a>
         {(topicMap || keywords) && (
-          <button type="button" onClick={reset} className="text-sm text-muted underline hover:text-foreground">
+          <button type="button" onClick={reset} className="text-sm text-muted underline underline-offset-4 hover:text-foreground">
             Start over
           </button>
         )}
       </header>
 
+      <Hero onTryExample={tryExample} onStart={goToForm} />
+
       {demo && (
-        <div className="rounded-lg border border-warn/40 bg-warn-soft px-4 py-3 text-sm text-warn">
-          <strong>Demo mode:</strong> no AI key is configured on this server, so you are seeing sample output. Add{" "}
-          <code>ANTHROPIC_API_KEY</code> to generate real plans and articles.
+        <div className="flex items-start gap-3 rounded-xl border border-marigold/50 bg-marigold-soft px-4 py-3 text-sm">
+          <span className="mt-0.5 rounded-md bg-marigold px-2 py-0.5 text-xs font-bold text-ink">Demo</span>
+          <p>
+            You&apos;re seeing sample output, so this is free to try. With an <code>ANTHROPIC_API_KEY</code> on the
+            server, AsanSEO writes a fresh plan and article for your business.
+          </p>
         </div>
       )}
 
@@ -168,7 +210,7 @@ function AsanSeoWorkspace({ initial }: { initial: Saved }) {
         </div>
       )}
 
-      <Step n={1} title="Tell us about your business">
+      <Step n={1} id="step-1" title="Tell us about your business">
         <BusinessForm
           business={business}
           keywords={keywords}
@@ -185,7 +227,7 @@ function AsanSeoWorkspace({ initial }: { initial: Saved }) {
         {(topicMap || loading === "plan") && (
           <Step n={2} title="Your content plan">
             {loading === "plan" ? (
-              <p className="animate-pulse text-muted">Grouping your keywords into topics…</p>
+              <LoadingScene kind="plan">Grouping your keywords into topics…</LoadingScene>
             ) : (
               topicMap && (
                 <>
@@ -210,9 +252,9 @@ function AsanSeoWorkspace({ initial }: { initial: Saved }) {
         {(article || loading === "article") && idea && (
           <Step n={3} title="Your article">
             {loading === "article" ? (
-              <p className="animate-pulse text-muted">
-                Writing “{idea.title}”… this usually takes under a minute.
-              </p>
+              <LoadingScene kind="article">
+                Writing <span dir="auto">“{idea.title}”</span>. This usually takes under a minute.
+              </LoadingScene>
             ) : (
               article && <ArticleView article={article} primaryKeyword={idea.primaryKeyword} />
             )}
@@ -220,8 +262,11 @@ function AsanSeoWorkspace({ initial }: { initial: Saved }) {
         )}
       </div>
 
-      <footer className="pt-4 text-center text-xs text-muted">
-        AsanSEO is a university project built with Claude Code. AI-written drafts: always review before publishing.
+      <footer className="grid gap-4 pt-6">
+        <TruckBand className="block rounded-full" />
+        <p className="text-center text-sm text-muted">
+          AsanSEO is a university project built with Claude Code. AI writes drafts: always review before you publish.
+        </p>
       </footer>
     </div>
   );

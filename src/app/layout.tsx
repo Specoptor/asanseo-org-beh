@@ -1,10 +1,18 @@
 import type { Metadata } from "next";
-import { Geist, Noto_Nastaliq_Urdu } from "next/font/google";
+import { Baloo_2, Hind, Noto_Nastaliq_Urdu } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Baloo 2 (headings) and Hind (body) both come from South Asian type foundries.
+const display = Baloo_2({
+  variable: "--font-baloo",
   subsets: ["latin"],
+  weight: ["600", "700", "800"],
+});
+
+const body = Hind({
+  variable: "--font-hind",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
 const urdu = Noto_Nastaliq_Urdu({
@@ -27,7 +35,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${urdu.variable} h-full antialiased`}>
+    <html lang="en" className={`${display.variable} ${body.variable} ${urdu.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

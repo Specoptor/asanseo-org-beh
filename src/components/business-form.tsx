@@ -30,6 +30,7 @@ export function BusinessForm({ business, keywords, loading, onChange, onSubmit }
         <label className="grid gap-1.5 text-sm font-medium">
           Business name
           <input
+            id="business-name"
             className={inputClass}
             value={business.name}
             onChange={(e) => set({ name: e.target.value })}
@@ -84,7 +85,7 @@ export function BusinessForm({ business, keywords, loading, onChange, onSubmit }
           </span>
         </span>
         <textarea
-          className={`${inputClass} min-h-40 font-mono`}
+          className={`${inputClass} min-h-40 leading-relaxed`}
           value={keywords}
           onChange={(e) => onChange(business, e.target.value)}
           placeholder={"birthday cake karachi\neggless cake karachi\ncupcakes delivery karachi"}
@@ -96,14 +97,14 @@ export function BusinessForm({ business, keywords, loading, onChange, onSubmit }
         <button
           type="submit"
           disabled={loading}
-          className="rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-strong disabled:cursor-wait disabled:opacity-60 dark:text-black"
+          className="btn-press rounded-xl bg-brand px-5 py-3 font-semibold text-white shadow-[0_3px_0_var(--brand-strong)] hover:bg-brand-strong disabled:cursor-wait disabled:opacity-60 dark:text-ink"
         >
-          {loading ? "Building your plan…" : "Build my content plan →"}
+          {loading ? "Building your plan…" : "Build my content plan"}
         </button>
         <button
           type="button"
           onClick={() => onChange({ ...EXAMPLE_BUSINESS, language: business.language }, EXAMPLE_KEYWORDS)}
-          className="rounded-lg border border-border px-4 py-2.5 text-sm font-medium transition hover:bg-brand-soft"
+          className="btn-press rounded-xl border border-border-strong px-4 py-3 font-medium hover:bg-brand-soft"
         >
           Load example
         </button>

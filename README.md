@@ -34,6 +34,8 @@ AsanSEO walks a business owner through four steps:
 
 ## Screenshots
 
+![AsanSEO home: a search for "birthday cake karachi" where the bakery's article climbs to the #1 result](docs/hero.png)
+
 | 1. Business & keywords | 2. Content plan | 3. Article + SEO score |
 |---|---|---|
 | ![Step 1](docs/step-1.png) | ![Step 2](docs/step-2.png) | ![Step 3](docs/step-3.png) |
@@ -43,6 +45,15 @@ AsanSEO walks a business owner through four steps:
 | ![Step 4](docs/step-4.png) | ![Urdu](docs/urdu.png) |
 
 _Screenshots taken in demo mode._
+
+## Design
+
+The look is built for its audience: small shops in Pakistan.
+
+- **Colours:** bagh green (Pakistan's flag), marigold (genda-phool garlands) and rani pink from truck art.
+- **Pictures:** original illustrations drawn in code (SVG), including a Karachi bakery shopfront with an Urdu signboard, a truck-art border and a jaali (carved lattice) pattern behind the hero. No stock photos, so nothing to license.
+- **Type:** Baloo 2 for headings and Hind for text, both from South Asian type foundries, and Noto Nastaliq for Urdu.
+- **Motion with a purpose:** the home page acts out the promise (a search is typed and your shop climbs from #4 to #1). Loading scenes show what's happening (keywords sorting into topics, an article being written), and the score counts up, with marigold petals for a high score. Everyone who turns on "reduce motion" on their device gets the finished state with no animation.
 
 ## Tech stack
 

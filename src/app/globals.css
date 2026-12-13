@@ -1,14 +1,25 @@
 @import "tailwindcss";
 
+/*
+ * AsanSEO palette: bagh green (Pakistan's flag), marigold (genda phool
+ * garlands) and rani pink from truck art, on a cool mint-tinted page.
+ */
 :root {
-  --background: #f6f8f6;
+  --background: #f2f6f2;
   --surface: #ffffff;
-  --foreground: #14201a;
-  --muted: #5b6b62;
-  --border: #dfe7e2;
-  --brand: #0f7a4a;
-  --brand-strong: #0a5c37;
-  --brand-soft: #e3f3ea;
+  --foreground: #0f241a;
+  --ink: #0f241a;
+  --ink-soft: #3d5247;
+  --muted: #566a5f;
+  --border: #dbe5de;
+  --border-strong: #b9cbbf;
+  --brand: #0e6b47;
+  --brand-strong: #0a5236;
+  --brand-soft: #e1f0e7;
+  --marigold: #f0a020;
+  --marigold-soft: #fff1d6;
+  --marigold-ink: #a86500;
+  --rani: #c8336e;
   --warn: #a15c00;
   --warn-soft: #fff3dc;
   --fail: #b42318;
@@ -19,14 +30,21 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0d1411;
-    --surface: #141e19;
-    --foreground: #e6efe9;
+    --background: #0b1a13;
+    --surface: #11241b;
+    --foreground: #e4efe8;
+    --ink: #0b1a13;
+    --ink-soft: #a7bcb0;
     --muted: #9db0a5;
-    --border: #26352d;
-    --brand: #3ccf88;
-    --brand-strong: #6fe0a8;
-    --brand-soft: #173326;
+    --border: #22382d;
+    --border-strong: #35503f;
+    --brand: #3fcf8e;
+    --brand-strong: #78e2b0;
+    --brand-soft: #163a29;
+    --marigold: #f5b942;
+    --marigold-soft: #3a2c10;
+    --marigold-ink: #f5b942;
+    --rani: #e8679a;
     --warn: #f2b45a;
     --warn-soft: #33270f;
     --fail: #f97066;
@@ -40,24 +58,37 @@
   --color-background: var(--background);
   --color-surface: var(--surface);
   --color-foreground: var(--foreground);
+  --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-brand: var(--brand);
   --color-brand-strong: var(--brand-strong);
   --color-brand-soft: var(--brand-soft);
+  --color-marigold: var(--marigold);
+  --color-marigold-soft: var(--marigold-soft);
+  --color-marigold-ink: var(--marigold-ink);
+  --color-rani: var(--rani);
   --color-warn: var(--warn);
   --color-warn-soft: var(--warn-soft);
   --color-fail: var(--fail);
   --color-fail-soft: var(--fail-soft);
   --color-serp-link: var(--serp-link);
   --color-serp-url: var(--serp-url);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-hind);
+  --font-display: var(--font-baloo);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-family: var(--font-hind), system-ui, sans-serif;
+}
+
+:focus-visible {
+  outline: 3px solid var(--marigold);
+  outline-offset: 2px;
+  border-radius: 6px;
 }
 
 /* Urdu text: Nastaliq script needs extra line height. */
@@ -68,7 +99,9 @@ body {
 
 /* Rendered article preview */
 .article-body h2 {
-  font-size: 1.35rem;
+  font-family: var(--font-baloo), sans-serif;
+  font-size: 1.45rem;
+  line-height: 1.2;
   font-weight: 700;
   margin: 1.75rem 0 0.6rem;
 }
@@ -122,5 +155,198 @@ mark.placeholder {
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+}
+
+/* ---------- Hero ---------- */
+
+/* Jaali: an eight-point star lattice, as in carved stone screens. Only behind the hero. */
+.hero-jaali {
+  position: relative;
+  isolation: isolate;
+}
+.hero-jaali::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%230e6b47' stroke-opacity='.09' stroke-width='1.2'%3E%3Cpath d='M28 8 34 22 48 28 34 34 28 48 22 34 8 28 22 22Z'/%3E%3Crect x='16' y='16' width='24' height='24' transform='rotate(45 28 28)'/%3E%3Ccircle cx='0' cy='0' r='6'/%3E%3Ccircle cx='56' cy='0' r='6'/%3E%3Ccircle cx='0' cy='56' r='6'/%3E%3Ccircle cx='56' cy='56' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  mask-image: linear-gradient(to bottom, #000 70%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  .hero-jaali::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%233fcf8e' stroke-opacity='.08' stroke-width='1.2'%3E%3Cpath d='M28 8 34 22 48 28 34 34 28 48 22 34 8 28 22 22Z'/%3E%3Crect x='16' y='16' width='24' height='24' transform='rotate(45 28 28)'/%3E%3Ccircle cx='0' cy='0' r='6'/%3E%3Ccircle cx='56' cy='0' r='6'/%3E%3Ccircle cx='0' cy='56' r='6'/%3E%3Ccircle cx='56' cy='56' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  }
+}
+
+/* The search scene hangs like a painted shop signboard. */
+.signboard {
+  border-radius: 16px;
+  border: 2px solid var(--ink-soft);
+  box-shadow: 6px 6px 0 var(--brand-soft), 6px 6px 0 2px var(--ink-soft);
+  overflow: hidden;
+}
+@media (min-width: 1024px) {
+  .signboard {
+    transform: rotate(1.2deg);
+  }
+}
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-inline-start: 1px;
+  vertical-align: -0.15em;
+  background: var(--brand);
+  animation: caret-blink 0.9s steps(1) infinite;
+}
+
+.result-row {
+  transition:
+    transform 0.8s cubic-bezier(0.22, 1.25, 0.36, 1),
+    opacity 0.4s ease,
+    box-shadow 0.4s ease;
+}
+.result-row.is-top {
+  box-shadow: 0 0 0 2px var(--marigold), 0 8px 18px -8px rgb(240 160 32 / 0.6);
+}
+.result-row.is-top .rank-badge {
+  animation: badge-pop 0.5s 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+
+/* Dashed connector between the four "how it works" steps (wide screens). */
+@media (min-width: 1024px) {
+  .how-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 24px;
+    left: 7.25rem;
+    right: 1rem;
+    border-top: 2px dashed var(--border-strong);
+  }
+}
+
+.btn-press {
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background-color 0.15s ease;
+}
+.btn-press:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* ---------- Topic clusters: supporting articles branch off their pillar ---------- */
+.cluster-branches {
+  position: relative;
+  margin-inline-start: 1.1rem;
+  padding-inline-start: 1.1rem;
+  border-inline-start: 2px solid var(--border-strong);
+}
+.cluster-branches > li {
+  position: relative;
+}
+.cluster-branches > li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -1.1rem;
+  top: 50%;
+  width: 1.1rem;
+  border-top: 2px solid var(--border-strong);
+}
+
+/* ---------- Loading scenes ---------- */
+.chip-drift {
+  animation: chip-drift 1.6s cubic-bezier(0.5, 0, 0.3, 1) infinite alternate;
+}
+.line-write {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: line-write 1.5s ease-out infinite;
+}
+
+/* ---------- Score celebration: marigold petals ---------- */
+.petal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 11px;
+  height: 16px;
+  margin: -8px 0 0 -5.5px;
+  border-radius: 50% 50% 50% 0;
+  background: var(--marigold);
+  opacity: 0;
+  animation: petal-burst 1.4s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+.petal:nth-child(3n) {
+  background: var(--rani);
+}
+.petal:nth-child(3n + 1) {
+  background: #ffcf5c;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes badge-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.35) rotate(-8deg);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes chip-drift {
+  0%,
+  15% {
+    transform: translate(0, 0);
+  }
+  85%,
+  100% {
+    transform: translate(var(--dx), var(--dy));
+  }
+}
+@keyframes line-write {
+  0% {
+    transform: scaleX(0);
+  }
+  60%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+@keyframes petal-burst {
+  0% {
+    opacity: 1;
+    transform: rotate(var(--a)) translateY(0) scale(0.6);
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateY(var(--d)) rotate(160deg) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .petal {
+    display: none;
   }
 }

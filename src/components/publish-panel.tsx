@@ -11,6 +11,7 @@ import {
   normalizeSiteUrl,
   type Platform,
 } from "@/lib/publish";
+import { IconPublish } from "./illustrations";
 
 interface Props {
   article: Article;
@@ -72,8 +73,9 @@ export function PublishPanel({ article }: Props) {
       className="grid min-w-0 gap-4 rounded-xl border-2 border-brand bg-brand-soft/40 p-4 sm:p-6"
     >
       <div>
-        <h3 id="publish-title" className="text-lg font-bold">
-          🚀 Publish this article to your website
+        <h3 id="publish-title" className="flex items-center gap-3 font-display text-xl leading-tight font-bold">
+          <IconPublish className="size-10 shrink-0" />
+          Publish this article to your website
         </h3>
         <p className="mt-1 text-sm text-muted">
           We copy the article (headings, lists and links included) and open your site&apos;s editor. Paste, check,
@@ -121,9 +123,9 @@ export function PublishPanel({ article }: Props) {
         <button
           type="button"
           onClick={() => void publish()}
-          className="rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-strong dark:text-black"
+          className="btn-press rounded-xl bg-brand px-4 py-2.5 font-semibold text-white shadow-[0_3px_0_var(--brand-strong)] hover:bg-brand-strong dark:text-ink"
         >
-          {needsSite ? `Copy & open ${platformName} →` : "Copy article"}
+          {needsSite ? `Copy & open ${platformName}` : "Copy article"}
         </button>
       </div>
 
@@ -167,7 +169,7 @@ export function PublishPanel({ article }: Props) {
         {SEO_FIELDS.map(({ key, label }) => (
           <div key={key} className="flex min-w-0 items-center gap-2 rounded-lg border border-border bg-surface px-3 py-2">
             <div className="min-w-0 flex-1">
-              <dt className="text-xs font-semibold uppercase tracking-wide text-muted">{label}</dt>
+              <dt className="text-xs font-semibold text-muted">{label}</dt>
               <dd className="truncate text-sm" dir="auto">
                 {article[key]}
               </dd>
