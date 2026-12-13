@@ -102,7 +102,7 @@ export function BusinessForm({ business, keywords, loading, onChange, onSubmit }
         </button>
         <button
           type="button"
-          onClick={() => onChange(EXAMPLE_BUSINESS, EXAMPLE_KEYWORDS)}
+          onClick={() => onChange({ ...EXAMPLE_BUSINESS, language: business.language }, EXAMPLE_KEYWORDS)}
           className="rounded-lg border border-border px-4 py-2.5 text-sm font-medium transition hover:bg-brand-soft"
         >
           Load example

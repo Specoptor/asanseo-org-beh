@@ -1,4 +1,5 @@
-import type { Article, ArticleIdea, Business, TopicMap } from "./schemas";
+import { demoArticleUrdu, demoTopicMapUrdu } from "./demo-data-ur";
+import type { Article, ArticleIdea, Business, Language, TopicMap } from "./schemas";
 
 /**
  * Sample output used when no ANTHROPIC_API_KEY is set, so the app can be
@@ -25,7 +26,8 @@ export const EXAMPLE_KEYWORDS = [
   "same day cake delivery",
 ].join("\n");
 
-export function demoTopicMap(keywords: string[]): TopicMap {
+export function demoTopicMap(keywords: string[], language: Language = "en"): TopicMap {
+  if (language === "ur") return demoTopicMapUrdu(keywords);
   const k = (i: number) => keywords[i % Math.max(keywords.length, 1)] ?? "custom cakes";
   return {
     topics: [
@@ -120,6 +122,7 @@ function slugify(text: string): string {
 }
 
 export function demoArticle(business: Business, idea: ArticleIdea): Article {
+  if (business.language === "ur") return demoArticleUrdu(business, idea, slugify(idea.primaryKeyword));
   const kw = idea.primaryKeyword;
   const name = business.name;
   const markdown = `Looking for **${kw}** but not sure where to start? You're not alone. Every week people search for ${kw} and end up comparing dozens of options, prices and promises. This guide explains what actually matters, the questions to ask before you pay, and how ${name} can help, in plain language and without the jargon.

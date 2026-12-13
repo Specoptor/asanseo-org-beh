@@ -2,7 +2,11 @@
 
 **SEO made *asan* (easy) for small businesses.** Paste the keywords your customers search for, and AsanSEO turns them into a content plan and ready-to-post blog articles, in **English or Urdu**, with a built-in SEO checklist that explains every result in plain language.
 
+**Live demo:** https://asanseo-org-beh.vercel.app/ (runs in demo mode: click **Load example**, then follow the steps)
+
 > University project built with [Claude Code](https://claude.com/claude-code). Inspired by commercial AI content tools such as Cruise Control SEO, Ahrefs and Semrush. All code in this repository is original.
+
+**Presenting this project?** See the [5-minute demo script](docs/DEMO-SCRIPT.md).
 
 ## The problem
 
@@ -14,7 +18,7 @@ Small businesses in Pakistan (bakeries, salons, tutors, clinics, online shops) k
 
 ## The solution
 
-AsanSEO walks a business owner through three steps:
+AsanSEO walks a business owner through four steps:
 
 1. **Tell us about your business.** Name, what you do, who your customers are, and a list of keywords.
 2. **Get a content plan.** The AI groups the keywords into topics. Each topic has one *pillar* guide plus shorter *supporting* articles, tagged with search intent (learn / compare / buy) and funnel stage.
@@ -26,13 +30,17 @@ AsanSEO walks a business owner through three steps:
 
 **No made-up facts:** the AI is instructed never to invent prices, reviews, phone numbers or statistics. Instead it leaves highlighted placeholders like `[add your delivery areas]`, and the SEO checklist reminds you to fill them in.
 
-**Demo mode:** with no API key configured, the app serves realistic sample output. You can present and test it at zero cost.
+**Demo mode:** with no API key configured, the app serves realistic sample output in **English and Urdu**. You can present and test it at zero cost, and it can't fail on stage because of the network or an API outage.
 
 ## Screenshots
 
 | 1. Business & keywords | 2. Content plan | 3. Article + SEO score |
 |---|---|---|
 | ![Step 1](docs/step-1.png) | ![Step 2](docs/step-2.png) | ![Step 3](docs/step-3.png) |
+
+| 4. Publish to your website | Urdu output (right to left) |
+|---|---|
+| ![Step 4](docs/step-4.png) | ![Urdu](docs/urdu.png) |
 
 _Screenshots taken in demo mode._
 
@@ -43,15 +51,22 @@ _Screenshots taken in demo mode._
 | Web app | [Next.js 16](https://nextjs.org) (App Router), React 19, TypeScript, Tailwind CSS 4 |
 | AI | [Claude API](https://platform.claude.com) via the official `@anthropic-ai/sdk`, with **structured outputs** (Zod schemas) so responses are always valid JSON |
 | Urdu support | Noto Nastaliq Urdu font, automatic right-to-left layout |
-| Tests | Vitest (18 unit tests: SEO checks, keyword parsing, safe Markdown rendering) |
+| Tests | Vitest (28 unit tests: SEO checks, keyword parsing, safe HTML rendering, publishing links, English and Urdu demo output) plus end-to-end browser tests with Playwright |
 | Hosting | Vercel (free tier) |
 
 ### How it works
 
-```
-Browser (React)  ──POST /api/topic-map──▶  Next.js route  ──▶  Claude (structured JSON: topics → articles)
-                 ──POST /api/article────▶  Next.js route  ──▶  Claude (structured JSON: article + meta)
-                 ◀── article ── SEO checks run in the browser (src/lib/seo-checks.ts)
+```mermaid
+flowchart LR
+  U[Business owner] -->|keywords| B[Browser: React UI]
+  B -->|POST /api/topic-map| T[Next.js API route]
+  B -->|POST /api/article| A[Next.js API route]
+  T -->|validated prompt| C[(Claude API: structured JSON)]
+  A -->|validated prompt| C
+  T -. no API key .-> D[Demo data: English / Urdu]
+  A -. no API key .-> D
+  B --> S[SEO checks + score, in the browser]
+  B -->|copy HTML + open editor| W[Your WordPress / Shopify site]
 ```
 
 - The API key stays on the server. The browser never sees it.
@@ -73,7 +88,9 @@ src/
     schemas.ts               Zod schemas shared by the API and the UI
     seo-checks.ts            the 10 SEO rules and the score
     markdown.ts              small, safe Markdown renderer
-    demo-data.ts             sample output for demo mode
+    publish.ts               "publish to your website" links and HTML
+    demo-data.ts             sample output for demo mode (English)
+    demo-data-ur.ts          sample output for demo mode (Urdu)
     rate-limit.ts            per-visitor request limit
 ```
 
@@ -107,13 +124,35 @@ npm run build       # production build
 
 ## How we used Claude Code
 
-_Fill this in with your own experience for the presentation. Ideas:_
+Claude Code (Anthropic's AI coding agent, running in the terminal) did most of the engineering. Our job was to decide **what** to build, review its work and make the calls it couldn't make for us.
 
-- Researching the problem and comparing existing SEO tools.
-- Planning the scope (what to build in one week, what to leave out).
-- Generating the Next.js project, API routes, prompts, UI components and tests.
-- Debugging: lint errors, right-to-left layout for Urdu, the React hydration pattern for saved sessions.
-- Testing the app end to end in a headless browser (desktop and mobile).
+| Stage | What Claude Code did | What we did |
+|---|---|---|
+| Research | Studied how commercial AI content tools work (topic maps, search intent, funnel stages, SEO checks) and proposed a scope that fits one week | Chose the problem (local businesses, Urdu) and approved the scope |
+| Build | Created the Next.js project, API routes, Claude prompts with structured outputs, the UI, the SEO rules and the Urdu layout | Reviewed screens and asked for changes, e.g. the "publish to website" button |
+| Testing | Wrote 28 unit tests, then drove the app in a headless browser on desktop and phone sizes, locally and on the live site, and read the screenshots | Checked the results and the demo flow |
+| Debugging | Found and fixed real bugs (below) | Reported what looked wrong |
+| Shipping | Committed the code, pushed it to GitHub and checked the Vercel build and runtime logs | Created the GitHub repository and the Vercel project (Claude Code's access didn't allow creating them) |
+
+Bugs Claude Code found and fixed along the way:
+
+- **Urdu layout garbled English text.** Picking Urdu forced right-to-left on English sentences ("?Fondant"). Fixed by choosing direction and font from the actual script of the text.
+- **React lint error** (`set-state-in-effect`) when restoring the saved session. Rewritten with `useSyncExternalStore`.
+- **Page scrolled sideways** after adding the publish panel: single-line truncated text inside CSS grid widened the whole layout. Fixed with `min-width: 0`.
+- **Dependency conflict** installing the test runner (needed a newer `@types/node`).
+
+What we learned: Claude Code is fast at building and very good at checking its own work when it can run tests and a real browser. It still needs a human for product decisions, accounts and permissions, and for judging whether the result actually solves the problem.
+
+## Project checklist
+
+| Requirement | Evidence |
+|---|---|
+| Built with Claude Code | See [How we used Claude Code](#how-we-used-claude-code) and the commit history |
+| Solves a real problem | Affordable, jargon-free SEO content in English **and Urdu** for small businesses ([The problem](#the-problem)) |
+| Code on GitHub | This repository |
+| Deployed and usable | https://asanseo-org-beh.vercel.app/ (Vercel, redeploys on every push to `main`) |
+| Tested | `npm test` (28 unit tests), lint, type-check and production build all pass; full flow checked in a real browser on desktop and mobile |
+| Safe and responsible | API key server-side only, input limits, rate limit, escaped AI output, no invented facts (placeholders instead), never asks for website passwords |
 
 ## Limitations and future work
 

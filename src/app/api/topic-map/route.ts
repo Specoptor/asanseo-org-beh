@@ -17,7 +17,7 @@ export async function POST(request: Request) {
   }
 
   if (isDemoMode()) {
-    return Response.json({ demo: true, keywords, topicMap: demoTopicMap(keywords) });
+    return Response.json({ demo: true, keywords, topicMap: demoTopicMap(keywords, parsed.data.business.language) });
   }
 
   const limit = checkRateLimit(clientKey(request));
